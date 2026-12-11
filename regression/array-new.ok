@@ -97,3 +97,29 @@ option 100003 ok
 word64 100003 ok
 nested 100003 ok
 negative size ok
+word8 ok
+word16 ok
+word32 ok
+word64 ok
+int64 ok
+int ok
+real32 ok
+real64 ok
+intinf ok
+bool ok
+char ok
+unit ok
+string ok
+tuple w8 w16 ok
+tuple w8 w64 w8 ok
+tuple w64 w64 ok
+tuple w32 real string w8 ok
+tuple string intinf ok
+datatype ok
+option ok
+vector ok
+list ok
+word8 vector ok
+function ok
+shared ref ok
+gc ok
