@@ -27,6 +27,9 @@ into the regression script.
 fail/
         contains tests that should fail to compile.
 
+large/
+        contains tests that need too much memory to run with the others.
+
 modules/
         contains tests of the module system.
 
