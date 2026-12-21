@@ -77,12 +77,6 @@ if [ -n "$GMP_LIB_DIR" ]; then
     gmpLinkOpts="-link-opt -L$GMP_LIB_DIR -target-link-opt netbsd -Wl,-R$GMP_LIB_DIR"
 fi
 
-# "Legacy" Pass Manager; LLVM <= 14.0
-llvmOptOpt="-mem2reg -O2"
-# "New" Pass Manager; LLVM >= 13.0
-llvmOptOpt="--passes=function(mem2reg),default<O2>"
-
-
 # insert @MLton runtime arguments
 case "$1" in
 @MLton)
@@ -112,7 +106,7 @@ for arg in "$@"; do
                -cc-opt-quote "-I$lib/include"                           \
                $gmpCCOpts $gmpLinkOpts                                  \
                -llvm-llc-opt '-O2'                                      \
-               -llvm-opt-opt "$llvmOptOpt"                              \
+               -llvm-opt-opt '--passes=function(mem2reg),default<O2>'   \
                -mlb-path-var 'SML_LIB $(LIB_MLTON_DIR)/sml'             \
                -target-as-opt amd64 '-m64'                              \
                -target-as-opt x86 '-m32'                                \
