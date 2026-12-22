@@ -17,7 +17,6 @@
 #include <poll.h>
 #include <signal.h>
 #include <sys/poll.h>
-#include <sys/privgrp.h>
 #include <sys/ptrace.h>
 #include <sys/resource.h>
 #include <sys/socket.h>
@@ -31,16 +30,6 @@
 #include <utime.h>
 
 #include "platform/setenv.h"
-
-#if defined(SO_TOE)
-#define HPUX_VERSION 1123
-#elif defined(PRIV_PSET)
-#define HPUX_VERSION 1111
-#elif defined(PRIV_SPUCTL)
-#define HPUX_VERSION 1100
-#else
-#error "HP-UX 11.00 is the oldest supported version."
-#endif
 
 #undef UINTPTR_MAX
 #define UINTPTR_MAX ULONG_MAX
