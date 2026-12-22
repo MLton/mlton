@@ -114,10 +114,8 @@ functor Sequence (S: PRIM_SEQUENCE): SEQUENCE =
       fun tabulate (n, f) =
          #1 (unfoldi (n, (), fn (i, ()) => (f i, ())))
 
-      fun new (n, x) = 
-         #1 (unfold (n, (), fn () => (x, ())))
-      fun unsafeNew (n, x) =
-         #1 (unsafeUnfold (n, (), fn () => (x, ())))
+      fun new (n, x) = S.new (SeqIndex.fromIntForLength n, x)
+      fun unsafeNew (n, x) = S.new (SeqIndex.fromIntUnsafe n, x)
 
       fun fromList l =
          #1 (unfold (List.length l, l, fn l =>

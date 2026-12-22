@@ -1,0 +1,125 @@
+word8 0 ok
+tuple 0 ok
+unit 0 ok
+ref 0 ok
+option 0 ok
+word64 0 ok
+nested 0 ok
+word8 1 ok
+tuple 1 ok
+unit 1 ok
+ref 1 ok
+option 1 ok
+word64 1 ok
+nested 1 ok
+word8 2 ok
+tuple 2 ok
+unit 2 ok
+ref 2 ok
+option 2 ok
+word64 2 ok
+nested 2 ok
+word8 31 ok
+tuple 31 ok
+unit 31 ok
+ref 31 ok
+option 31 ok
+word64 31 ok
+nested 31 ok
+word8 32 ok
+tuple 32 ok
+unit 32 ok
+ref 32 ok
+option 32 ok
+word64 32 ok
+nested 32 ok
+word8 33 ok
+tuple 33 ok
+unit 33 ok
+ref 33 ok
+option 33 ok
+word64 33 ok
+nested 33 ok
+word8 63 ok
+tuple 63 ok
+unit 63 ok
+ref 63 ok
+option 63 ok
+word64 63 ok
+nested 63 ok
+word8 64 ok
+tuple 64 ok
+unit 64 ok
+ref 64 ok
+option 64 ok
+word64 64 ok
+nested 64 ok
+word8 65 ok
+tuple 65 ok
+unit 65 ok
+ref 65 ok
+option 65 ok
+word64 65 ok
+nested 65 ok
+word8 100 ok
+tuple 100 ok
+unit 100 ok
+ref 100 ok
+option 100 ok
+word64 100 ok
+nested 100 ok
+word8 1023 ok
+tuple 1023 ok
+unit 1023 ok
+ref 1023 ok
+option 1023 ok
+word64 1023 ok
+nested 1023 ok
+word8 1024 ok
+tuple 1024 ok
+unit 1024 ok
+ref 1024 ok
+option 1024 ok
+word64 1024 ok
+nested 1024 ok
+word8 1025 ok
+tuple 1025 ok
+unit 1025 ok
+ref 1025 ok
+option 1025 ok
+word64 1025 ok
+nested 1025 ok
+word8 100003 ok
+tuple 100003 ok
+unit 100003 ok
+ref 100003 ok
+option 100003 ok
+word64 100003 ok
+nested 100003 ok
+negative size ok
+word8 ok
+word16 ok
+word32 ok
+word64 ok
+int64 ok
+int ok
+real32 ok
+real64 ok
+intinf ok
+bool ok
+char ok
+unit ok
+string ok
+tuple w8 w16 ok
+tuple w8 w64 w8 ok
+tuple w64 w64 ok
+tuple w32 real string w8 ok
+tuple string intinf ok
+datatype ok
+option ok
+vector ok
+list ok
+word8 vector ok
+function ok
+shared ref ok
+gc ok
