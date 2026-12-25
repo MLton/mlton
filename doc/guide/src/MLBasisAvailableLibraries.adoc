@@ -6,10 +6,6 @@ MLton comes with the following <<MLBasis#,ML Basis>> files available.
 +
 The <<BasisLibrary#,Basis Library>>.
 
-* `$(SML_LIB)/basis/basis-1997.mlb`
-+
-The (deprecated) 1997 version of the <<BasisLibrary#,Basis Library>>.
-
 * `$(SML_LIB)/basis/mlton.mlb`
 +
 The <<MLtonStructure#,MLton>> structure and signatures.
