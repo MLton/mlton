@@ -81,7 +81,6 @@ signature WINDOWS = WINDOWS
 signature PRIM_IO_ARG = PRIM_IO_ARG
 signature STREAM_IO_ARG = STREAM_IO_ARG
 signature IMPERATIVE_IO_ARG = IMPERATIVE_IO_ARG
-signature SML90 = SML90
 
 signature MLTON = MLTON
 signature MLTON_ARRAY = MLTON_ARRAY
