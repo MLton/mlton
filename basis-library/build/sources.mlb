@@ -297,9 +297,6 @@ in
    ../system/command-line.sig
    ../system/command-line.sml
 
-   ../general/sml90.sig
-   ../general/sml90.sml
-
    ../mlton/pointer.sig
    ../mlton/pointer.sml
    ../mlton/call-stack.sig
