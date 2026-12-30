@@ -247,14 +247,13 @@ the symbol."
           (def-use-list-mode)
           (add-hook
             'kill-buffer-hook (function def-use-list-view-unmark-all) nil t)
-          (set (make-local-variable 'def-use-list-sym)
-               sym)
+          (setq-local def-use-list-sym sym)
           (insert (def-use-format-sym sym) "\n"
                   "\n")
           (let* ((refs (def-use-all-refs-sorted sym))
                  (refs (if reverse (reverse refs) refs)))
-            (set (make-local-variable 'def-use-list-ref-to-overlay-alist)
-                 (mapcar (function list) refs))
+            (setq-local def-use-list-ref-to-overlay-alist
+                        (mapcar #'list refs))
             (mapc (function
                    (lambda (ref)
                      (insert (def-use-format-ref ref) "\n")))

@@ -725,10 +725,8 @@ indentation, and context sensitive completion.
 
 See the customization group `esml-mlb'."
   :group 'esml-mlb
-  (set (make-local-variable 'font-lock-defaults)
-       '(esml-mlb-font-lock-table))
-  (set (make-local-variable 'indent-line-function)
-       'esml-mlb-indent-line))
+  (setq-local font-lock-defaults '(esml-mlb-font-lock-table))
+  (setq-local indent-line-function #'esml-mlb-indent-line))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Finalization
