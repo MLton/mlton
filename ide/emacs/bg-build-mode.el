@@ -722,12 +722,6 @@ The expression should evaluate to a bg-build project object."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Mode
 
-(defun bg-build-mode-enabled-in-some-buffer ()
-  (loop for buffer in (buffer-list) do
-    (if (with-current-buffer buffer
-          bg-build-mode)
-        (return t))))
-
 (defvar bg-build-mode-map (make-sparse-keymap)
   "Keymap for Background-Build mode.  This variable is updated by
 `bg-build-build-mode-map'.")
@@ -755,7 +749,7 @@ The expression should evaluate to a bg-build project object."
   (when (boundp 'mode-line-modes)
     (setq mode-line-modes
           (remove '(t bg-build-status) mode-line-modes)))
-  (when (bg-build-mode-enabled-in-some-buffer)
+  (when bg-build-mode
     (add-hook
      'after-save-hook
      (function bg-build-after-save-hook))

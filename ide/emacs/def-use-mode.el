@@ -435,6 +435,7 @@ argument the message is also inserted to the `kill-ring'."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Highlighting timer
 
+(defvar def-use-mode)
 (defvar def-use-highlight-timer nil)
 
 (defun def-use-delete-highlight-timer ()
@@ -444,20 +445,13 @@ argument the message is also inserted to the `kill-ring'."
 
 (defun def-use-create-highlight-timer ()
   (def-use-delete-highlight-timer)
-  (when (and def-use-delay
-             (def-use-mode-enabled-in-some-buffer))
+  (when (and def-use-delay def-use-mode)
     (setq def-use-highlight-timer
           (run-with-idle-timer
            def-use-delay t (function def-use-highlight-current)))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Mode
-
-(defun def-use-mode-enabled-in-some-buffer ()
-  (cl-loop for buffer in (buffer-list) do
-    (if (with-current-buffer buffer
-          def-use-mode)
-        (cl-return t))))
 
 (defvar def-use-mode-map (make-sparse-keymap)
   "Keymap for Def-Use mode.  This variable is updated by
