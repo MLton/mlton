@@ -141,7 +141,7 @@ user."
                ((consp shell)
                 (bg-build-const shell))
                ((stringp shell)
-                (bg-build-const (split-string shell "[ \n\t]+")))
+                (bg-build-const (list shell)))
                (t
                 (error "Shell command required!"))))
    (cons 'attr
@@ -453,11 +453,8 @@ The expression should evaluate to a bg-build project object."
                         (insert "Compiling \"" file "\":\n\n")
                         (setq buffer-read-only t)
                         (setq default-directory directory)
-                        (apply
-                         (function start-process-shell-command)
-                         name
-                         buffer
-                         shell))))
+                        (start-process-shell-command
+                         name buffer (mapconcat #'identity shell " ")))))
         (set-process-sentinel process (bg-build-process-sentinel project))
         (push (cons file process)
               bg-build-live-builds)))))
