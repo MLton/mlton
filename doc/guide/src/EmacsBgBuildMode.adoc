@@ -63,23 +63,15 @@ automatically by adding
 (bg-build-mode)
 ----
 
-to the same file.  Once the mode is activated, you should see the `BGB`
-indicator on the mode line.
+to the same file.  The mode line shows the build status, for example
+`[M3]` for three messages.
 
 
 === MLton and Compilation-Mode
 
-To recognize MLton's messages in Compilation mode, add the following
-to your Emacs init file:
-
-[source,cl]
-----
-(require 'compile)
-(add-to-list
- 'compilation-error-regexp-alist
- '("^\\(Warning\\|Error\\): \\(.+\\) \\([0-9]+\\)\\.\\([0-9]+\\)\\.$"
-   2 3 4))
-----
+Follow the <<Emacs#_error_messages,Emacs setup instructions for error messages>>
+so that `bg-build-mode` and `next-error` recognize both single positions
+and source ranges such as `Error: sample.sml 2.9-2.13.`.
 
 == Usage
 
