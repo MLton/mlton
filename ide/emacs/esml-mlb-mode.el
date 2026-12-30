@@ -685,7 +685,7 @@ perform context sensitive completion. This command is not idempotent."
       (set-process-sentinel
        process
        (function
-        (lambda (process event)
+        (lambda (_process event)
           (if (and (esml-string-matches-p "finished\n" event)
                    (file-readable-p tmp-file))
               (with-current-buffer (find-file-other-window tmp-file)
