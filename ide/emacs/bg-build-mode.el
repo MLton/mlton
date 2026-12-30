@@ -7,8 +7,6 @@
 (require 'cl-lib)
 (require 'compile)
 (require 'bg-build-util)
-(if (string-match "XEmacs" emacs-version)
-    (require 'overlay))
 
 ;; This is a minor mode for ``handsfree'' background batch building.  See
 ;; http://mlton.org/EmacsBgBuildMode for further information.
@@ -18,7 +16,6 @@
 ;;      - E.g. grep for saved files from given file
 ;; XXX: Locate project file(s) automatically
 ;; XXX: Context menu to the mode line indicator
-;; XXX: `mode-line-format' (XEmacs 21.4) support
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Prelude
