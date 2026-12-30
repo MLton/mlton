@@ -207,7 +207,6 @@ signature ELABORATE_ENV =
       val lookupLongexn: t * Ast.Longcon.t -> (CoreML.Con.t * Scheme.t) option
       val lookupLongstrid: t * Ast.Longstrid.t -> Structure.t option
       val lookupLongtycon: t * Ast.Longtycon.t -> TypeStr.t option
-      val lookupLongvar: t * Ast.Longvar.t -> (CoreML.Var.t * Scheme.t) option
       val lookupLongvid: t * Ast.Longvid.t -> (Vid.t * Scheme.t) option
       val lookupSigid: t * Ast.Sigid.t -> Interface.t option
       val lookupStrid: t * Ast.Strid.t -> Structure.t option

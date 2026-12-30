@@ -324,10 +324,6 @@ structure Vid =
             paren (seq [str name, str " ", l])
          end
 
-      val deVar =
-         fn Var v => SOME v
-          | _ => NONE
-
       val deCon =
          fn Con c => SOME c
           | Exn c => SOME c
@@ -1412,14 +1408,13 @@ structure Structure =
       fun peekVid z = Option.map (peekVid' z, #range)
 
       local
-         fun make (from, de) (S, x) =
-            case peekVid (S, from x) of
+         fun make de (S, c) =
+            case peekVid (S, Ast.Vid.fromCon c) of
                NONE => NONE
              | SOME (vid, s) => Option.map (de vid, fn z => (z, s))
       in
-         val peekCon = make (Ast.Vid.fromCon, Vid.deCon)
-         val peekExn = make (Ast.Vid.fromCon, Vid.deExn)
-         val peekVar = make (Ast.Vid.fromVar, Vid.deVar)
+         val peekCon = make Vid.deCon
+         val peekExn = make Vid.deExn
       end
 
       structure PeekResult =
@@ -2332,10 +2327,6 @@ in
    val peekStrid = make #strs
    val peekTycon = make #types
    val peekVid = make #vals
-   fun peekVar (E, x) =
-      case peekVid (E, Ast.Vid.fromVar x) of
-         NONE => NONE
-       | SOME (vid, s) => Option.map (Vid.deVar vid, fn x => (x, s))
 end
 
 fun peekCon (T {vals, ...}, c: Ast.Con.t): (Con.t * Scheme.t) option =
@@ -2390,7 +2381,6 @@ in
       make (Ast.Longstrid.split, peekStrid, Structure.peekStrid)
    val peekLongtycon =
       make (Longtycon.split, peekTycon, Structure.peekTycon)
-   val peekLongvar = make (Ast.Longvar.split, peekVar, Structure.peekVar)
    val peekLongvid = make (Ast.Longvid.split, peekVid, Structure.peekVid)
    val peekLongcon = make (Ast.Longcon.split, peekCon, Structure.peekCon)
    val peekLongexn = make (Ast.Longcon.split, peekExn, Structure.peekExn)
@@ -2472,11 +2462,6 @@ in
             "variable",
             Ast.Longvid.region,
             Ast.Longvid.layout)
-   val lookupLongvar =
-      make (peekLongvar,
-            "variable",
-            Ast.Longvar.region,
-            Ast.Longvar.layout)
 end
 
 val peekLongcon = PeekResult.toOption o peekLongcon
