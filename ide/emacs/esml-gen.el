@@ -115,7 +115,7 @@ the format `[{]id[: ty][,] ...[,] id[}]' where `[]' marks optional parts."
                   (result (replace-regexp-in-string
                            "%4" (format-fields (nth 4 esml-gen-fru-setter-template)) result t t))
                   (result (replace-regexp-in-string
-                           "%n" (int-to-string n) t t)))
+                           "%n" (int-to-string n) result t t)))
              result))
           (indent-region start (point) nil))))))
 
