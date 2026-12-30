@@ -256,14 +256,13 @@ The expression should evaluate to a bg-build project object."
       (when (fboundp 'display-message)
         (fset 'display-message original-display-message)))))
 
-;; XXX: The following advice depends on the internals of the compilation mode.
-(defadvice next-error (after bg-build-next-error activate)
-  (with-current-buffer compilation-last-buffer
-    (bg-build-highlight-messages)))
+(defun bg-build-highlight-after-error (&rest _args)
+  (when (buffer-live-p next-error-last-buffer)
+    (with-current-buffer next-error-last-buffer
+      (bg-build-highlight-messages))))
 
-(defadvice compile-goto-error (after bg-build-compile-goto-error activate)
-  (with-current-buffer compilation-last-buffer
-    (bg-build-highlight-messages)))
+(advice-add 'next-error :after #'bg-build-highlight-after-error)
+(advice-add 'compile-goto-error :after #'bg-build-highlight-after-error)
 
 (defvar bg-build-highlighting-overlays nil)
 
