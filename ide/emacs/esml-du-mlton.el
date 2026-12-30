@@ -103,17 +103,15 @@ change surprisingly after a jump."
           (aft (esml-du-character-class (char-after))))
       (cond
        ((and (or (eq bef 'alpha) (eq bef 'numeric)) (eq aft 'symbolic)
-             (cl-find (esml-du-extract-following-symbol esml-sml-symbolic-chars)
-                      esml-sml-symbolic-keywords
-                      :test 'equal))
+             (member (esml-du-extract-following-symbol esml-sml-symbolic-chars)
+                     esml-sml-symbolic-keywords))
         (skip-chars-backward esml-sml-alphanumeric-chars))
        ((and (eq bef 'symbolic)
              (or (eq aft 'numeric)
                  (and (eq aft 'alpha)
-                      (cl-find (esml-du-extract-following-symbol
-                                esml-sml-alphanumeric-chars)
-                               esml-sml-alphanumeric-keywords
-                               :test 'equal))))
+                      (member (esml-du-extract-following-symbol
+                               esml-sml-alphanumeric-chars)
+                              esml-sml-alphanumeric-keywords))))
         (skip-chars-backward esml-sml-symbolic-chars))
        ((and (eq bef 'symbolic) (not (eq aft 'alpha)))
         (skip-chars-backward esml-sml-symbolic-chars))
@@ -122,7 +120,7 @@ change surprisingly after a jump."
     (when (let ((c (char-after))) (and c (<= ?0 c) (<= c ?9)))
       (search-forward-regexp esml-sml-numeric-literal-regexp point t))))
 
-(cl-loop for mode in esml-sml-modes do
+(dolist (mode esml-sml-modes)
   (add-to-list 'def-use-mode-to-move-to-symbol-start-alist
                (cons mode (function esml-du-move-to-symbol-start))))
 
@@ -133,7 +131,7 @@ beginning of the symbol."
     (when (zerop (skip-chars-forward esml-sml-alphanumeric-chars limit))
       (skip-chars-forward esml-sml-symbolic-chars limit))))
 
-(cl-loop for mode in esml-sml-modes do
+(dolist (mode esml-sml-modes)
   (add-to-list 'def-use-mode-to-move-to-symbol-end-alist
                (cons mode (function esml-du-move-to-symbol-end))))
 
@@ -197,7 +195,7 @@ beginning of the symbol."
              esml-du-dufs-auto-load)
     (customize-save-variable
      'esml-du-dufs-recent
-     (cl-copy-list dufs))))
+     (copy-sequence dufs))))
 
 (defun esml-du-finalize (ctx)
   (esml-du-stop-parsing ctx)
@@ -210,9 +208,7 @@ beginning of the symbol."
       (cancel-timer timer)
       (esml-du-ctx-set-reload-timer nil ctx)))
   (esml-du-set-live-dufs
-   (cl-remove (esml-du-ctx-duf ctx)
-              esml-du-live-dufs
-              :test (function equal))))
+   (remove (esml-du-ctx-duf ctx) esml-du-live-dufs)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Context
@@ -343,17 +339,13 @@ non-nil if something was actually read."
 
 (defun esml-du-highlight-type (string)
   (when string
-    (cl-loop for pat-face in esml-du-highlight-type-map do
-          (let ((pat (car pat-face))
-                (prop `(face ,(cdr pat-face)))
-                (start 0))
-            (while (string-match pat string start)
-              (add-text-properties
-               (match-beginning 1)
-               (match-end 1)
-               prop
-               string)
-              (setq start (match-end 0))))))
+    (dolist (pat-face esml-du-highlight-type-map)
+      (let ((pat (car pat-face))
+            (prop `(face ,(cdr pat-face)))
+            (start 0))
+        (while (string-match pat string start)
+          (add-text-properties (match-beginning 1) (match-end 1) prop string)
+          (setq start (match-end 0))))))
   string)
 
 (defun esml-du-read-one-symbol (ctx)

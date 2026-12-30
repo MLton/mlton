@@ -202,7 +202,7 @@ position."
   "Returns a sorted list of all references (including definition) to
 the symbol."
   (sort (cons (def-use-sym-ref sym)
-              (cl-copy-list (def-use-sym-to-uses sym)))
+              (copy-sequence (def-use-sym-to-uses sym)))
         (function def-use-ref<)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
