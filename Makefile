@@ -36,10 +36,6 @@ endif
 CLEAN_EXCLS := package
 $(eval $(MK_COMMON_GOALS))
 
-.PHONY: clean-git
-clean-git:
-	$(FIND) . -type d -name .git -prune -exec $(RM) '{}' ';'
-
 .PHONY: check
 check:
 	./bin/regression $(CHECK_ARGS)
