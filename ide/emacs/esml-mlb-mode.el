@@ -4,6 +4,7 @@
 ;; MLton is released under a HPND-style license.
 ;; See the file MLton-LICENSE for details.
 
+(require 'cl-lib)
 (require 'esml-util)
 
 ;; Emacs mode for editing ML Basis files

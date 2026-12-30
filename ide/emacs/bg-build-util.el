@@ -7,18 +7,16 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Utils
 
+(require 'cl-lib)
+
 (defun bg-build-cons-once (entry list)
-  (cons entry (remove* entry list :test (function equal))))
+  (cons entry (remove entry list)))
 
 (defun bg-build-flatmap (fn list)
   (apply (function append) (mapcar fn list)))
 
 (defun bg-build-remove-from-assoc (alist key)
-  (remove*
-   nil alist
-   :test (function
-          (lambda (_ key-value)
-            (equal key (car key-value))))))
+  (cl-remove key alist :key #'car :test #'equal))
 
 (defun bg-build-replace-in-assoc (alist key value)
   (cons (cons key value)

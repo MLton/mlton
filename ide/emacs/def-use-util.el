@@ -7,6 +7,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Utilities
 
+(require 'cl-lib)
+
 ;; In Gnu Emacs, `buffer-file-truename' is abbreviated while in XEmacs it
 ;; isn't.  This isn't in compat.el, because we want to use our cached
 ;; version of `file-truename', namely `def-use-file-truename'.

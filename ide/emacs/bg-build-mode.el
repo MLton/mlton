@@ -4,6 +4,7 @@
 ;; MLton is released under a HPND-style license.
 ;; See the file MLton-LICENSE for details.
 
+(require 'cl-lib)
 (require 'compile)
 (require 'bg-build-util)
 (if (string-match "XEmacs" emacs-version)
@@ -121,7 +122,7 @@ user."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Project Object
 
-(defun* bg-build-prj (file &key name build? shell)
+(cl-defun bg-build-prj (file &key name build? shell)
   "Creates a project object for bg-build."
   (list
    (cons 'name
@@ -225,8 +226,7 @@ The expression should evaluate to a bg-build project object."
   (let* ((file (car project))
          (proc (bg-build-assoc-cdr file bg-build-live-builds)))
     (cond
-     ((and proc (case (process-status proc)
-                      ((run stop) t)))
+     ((and proc (memq (process-status proc) '(run stop)))
       ;; Ok.  We interrupt the build.
       (interrupt-process proc))
      (proc
@@ -659,13 +659,9 @@ The expression should evaluate to a bg-build project object."
           (let* ((queued (fmt "Q" (length bg-build-build-queue)))
                  (live (fmt "L" (length bg-build-live-builds)))
                  (messages
-                  (let ((n (reduce
-                            (function
-                             (lambda (n build)
-                               (with-current-buffer (cdr build)
-                                 (+ n (length bg-build-messages)))))
-                            bg-build-finished-builds
-                            :initial-value 0)))
+                  (let ((n (cl-loop for (_ . buffer) in bg-build-finished-builds
+                                    sum (length (buffer-local-value
+                                                 'bg-build-messages buffer)))))
                     (if (and (= 0 n) bg-build-finished-builds)
                         "F"
                       (fmt "M" n))))
