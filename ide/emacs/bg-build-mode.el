@@ -321,16 +321,9 @@ The expression should evaluate to a bg-build project object."
                                       (beyond
                                        (save-excursion
                                          (goto-char begin)
-                                         (condition-case ()
-                                             (sml-user-forward-sexp) ;; XXX
-                                           (error
-                                            (condition-case ()
-                                                (forward-sexp)
-                                              (error
-                                               (condition-case ()
-                                                   (forward-word 1)
-                                                 (error
-                                                  ))))))
+                                         (condition-case nil
+                                             (forward-sexp)
+                                           (error (ignore-errors (forward-word 1))))
                                          (point)))
                                       (overlay
                                        (make-overlay begin beyond)))

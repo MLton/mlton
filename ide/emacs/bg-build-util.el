@@ -72,7 +72,8 @@ one of the modification times is nil."
   "Returns the value of point in the current buffer at the position given
 as a (line . col) pair."
   (save-excursion
-    (goto-line (car pos))
+    (goto-char (point-min))
+    (forward-line (1- (car pos)))
     (+ (point) (cdr pos))))
 
 (defun bg-build-point-to-pos (point)
