@@ -250,13 +250,13 @@ beginning of the symbol."
     (esml-du-read "^\"" "\"")))
 
 (defconst esml-du-classes ;; XXX Needs customization
-  `((,(def-use-intern "variable")    . ,font-lock-variable-name-face)
-    (,(def-use-intern "type")        . ,font-lock-variable-name-face)
-    (,(def-use-intern "constructor") . ,font-lock-variable-name-face)
-    (,(def-use-intern "structure")   . ,font-lock-variable-name-face)
-    (,(def-use-intern "signature")   . ,font-lock-variable-name-face)
-    (,(def-use-intern "functor")     . ,font-lock-variable-name-face)
-    (,(def-use-intern "exception")   . ,font-lock-variable-name-face)))
+  `((,(def-use-intern "variable")    . font-lock-variable-name-face)
+    (,(def-use-intern "type")        . font-lock-variable-name-face)
+    (,(def-use-intern "constructor") . font-lock-variable-name-face)
+    (,(def-use-intern "structure")   . font-lock-variable-name-face)
+    (,(def-use-intern "signature")   . font-lock-variable-name-face)
+    (,(def-use-intern "functor")     . font-lock-variable-name-face)
+    (,(def-use-intern "exception")   . font-lock-variable-name-face)))
 
 (defun esml-du-reload (ctx)
   "Schedules a reload of the def-use file if it has been modified."
@@ -323,19 +323,19 @@ non-nil if something was actually read."
 
 (defconst esml-du-highlight-type-map ;; XXX Needs customization
   `(("\\([a-zA-Z0-9_]+\\)[:]"
-     . ,font-lock-constant-face)
+     . font-lock-constant-face)
     ("\\([a-zA-Z0-9_]+\\)\\>\\(?:[^:]\\|$\\)"
-     . ,font-lock-type-face)
+     . font-lock-type-face)
     ("\\(\\<andalso\\>\\)"
-     . ,font-lock-keyword-face)
+     . font-lock-keyword-face)
     (,(concat "\\<\\("
               (regexp-opt
                '("array" "bool" "char" "exn" "int" "list" "option" "order"
                  "real" "ref" "string" "substring" "unit" "vector" "word"))
               "\\)\\>")
-     . ,font-lock-builtin-face)
+     . font-lock-builtin-face)
     ("\\('[a-zA-Z0-9_]+\\)"
-     . ,font-lock-variable-name-face)))
+     . font-lock-variable-name-face)))
 
 (defun esml-du-highlight-type (string)
   (when string
