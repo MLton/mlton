@@ -90,7 +90,6 @@ signature AST_ATOMS =
          end sharing Longtycon.Id = Tycon
 
       structure Longcon: LONGID sharing Longcon.Id = Con
-      structure Longvar: LONGID sharing Longvar.Id = Var
       structure Longvid:
          sig
             include LONGID
@@ -99,12 +98,12 @@ signature AST_ATOMS =
          end sharing Longvid.Id = Vid
       structure Longstrid: LONGID sharing Longstrid.Id = Strid
 
-      sharing Strid = Longtycon.Strid = Longvar.Strid = Longcon.Strid
+      sharing Strid = Longtycon.Strid = Longcon.Strid
          = Longvid.Strid = Longstrid.Strid
 
       sharing Symbol = Basid.Symbol = Con.Symbol = Fctid.Symbol
          = Longcon.Symbol = Longstrid.Symbol = Longtycon.Symbol
-         = Longvar.Symbol = Longvid.Symbol = Sigid.Symbol
+         = Longvid.Symbol = Sigid.Symbol
          = Strid.Symbol = Tycon.Symbol = Tyvar.Symbol = Vid.Symbol
          = Var.Symbol
 

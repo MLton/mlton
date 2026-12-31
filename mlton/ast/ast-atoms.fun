@@ -141,10 +141,6 @@ structure Longtycon =
       val arrow = short Tycon.arrow
    end
 
-structure Longvar = Longid (structure Id = Var
-                            structure Strid = Strid
-                            structure Symbol = Symbol)
-
 structure Longcon =
    struct
       structure L = Longid (structure Id = Con
