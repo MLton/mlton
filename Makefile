@@ -36,10 +36,6 @@ endif
 CLEAN_EXCLS := package
 $(eval $(MK_COMMON_GOALS))
 
-.PHONY: clean-git
-clean-git:
-	$(FIND) . -type d -name .git -prune -exec $(RM) '{}' ';'
-
 .PHONY: check
 check:
 	./bin/regression $(CHECK_ARGS)
@@ -729,20 +725,3 @@ endif
 bootstrap-compiler:
 	$(MAKE) -C "$(SRC)/runtime" "bootstrap/$(MLTON_OUTPUT)"
 	$(CP) "$(SRC)/runtime/bootstrap/$(MLTON_OUTPUT)$(EXE)" "$(LIB)/"
-
-######################################################################
-
-# ?????
-
-BSDSRC := /tmp/mlton-$(MLTON_VERSION)
-MLTON_FREEBSD_RELEASE := 1
-.PHONY: freebsd
-freebsd:
-	$(MAKE) clean clean-git version
-	$(RM) "$(BSDSRC)"
-	$(MKDIR) "$(BSDSRC)"
-	( cd $(SRC) && $(TAR) -cpf - . ) | ( cd "$(BSDSRC)" && $(TAR) -xpf - )
-	cd /tmp && $(TAR) -cpf - mlton-$(MLTON_VERSION) | \
-		 $(GZIP) --force --best >/usr/ports/distfiles/mlton-$(MLTON_VERSION)-$(MLTON_FREEBSD_RELEASE).freebsd.src.tgz
-        # do not change "make" to "$(MAKE)" in the following line
-	cd "$(BSDSRC)/package/freebsd" && MAINTAINER_MODE=yes make build-package
