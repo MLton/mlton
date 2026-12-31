@@ -1,21 +1,10 @@
 = Pygments
 
-http://pygments.org/[Pygments] is a generic syntax highlighter.  Here is a _lexer_ for highlighting
-<<StandardML#,Standard ML>>.
+https://pygments.org/[Pygments] has included a lexer for
+<<StandardML#,Standard ML>> since version 1.5.  No plugin is required.
 
-* https://github.com/MLton/mlton/tree/master/ide/pygments/sml_lexer[`sml_lexer`] -- Provides highlighting of keywords, special constants, and (nested) comments.
+To highlight a Standard ML source file, run:
 
-== Install and use
-* Checkout all files and install as a http://pygments.org/[Pygments] plugin.
-+
 ----
-$ git clone https://github.com/MLton/mlton.git mlton
-$ cd mlton/ide/pygments
-$ python setup.py install
+$ pygmentize -l sml example.sml
 ----
-
-* Invoke `pygmentize` with `-l sml`.
-
-== Feedback
-
-Comments and suggestions should be directed to <<MatthewFluet#>>.
