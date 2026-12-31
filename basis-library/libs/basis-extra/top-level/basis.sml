@@ -252,7 +252,6 @@ structure BasisExtra :> BASIS_EXTRA =
       structure Word64VectorSlice = Word64VectorSlice
 
       (* Non-standard structures *)
-      structure SML90 = SML90
       structure MLton = MLton
       structure SMLofNJ = SMLofNJ
       structure Unsafe = Unsafe

@@ -1,5 +1,9 @@
 = CHANGELOG
 
+* 2026-12-26
+  ** Remove the deprecated 1997 version of the Basis Library
+  (`$(SML_LIB)/basis/basis-1997.mlb`).
+
 * 2026-09-29
   ** Fix bug in `String.fromCString` that would return `SOME ""` on an
   input string whose first character could not be converted (e.g.,

@@ -323,7 +323,6 @@ signature BASIS_EXTRA =
       structure Word64VectorSlice : MONO_VECTOR_SLICE
 
       (* Non-standard structures *)
-      structure SML90: SML90
       structure MLton: MLTON
       structure SMLofNJ: SML_OF_NJ
       structure Unsafe: UNSAFE
