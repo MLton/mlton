@@ -11,7 +11,8 @@
   "The background job module allows emacs to perform time consuming
 processing jobs in the background while allowing the user to continue
 editing.  See the documentation of the `bg-job-start' function for
-details.")
+details."
+  :group 'processes)
 
 (defcustom bg-job-period 0.10
   "Timer period in seconds for background processing interrupts.  Must
@@ -27,6 +28,8 @@ and less than 1."
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Background Processor
+
+(defvar bg-job-queue nil)
 
 (defun bg-job-start (done? step finalize &rest args)
   "Starts a background job.  The job is considered active as longs as
@@ -59,7 +62,6 @@ jobs may be active simultaneously."
 (defun bg-job-finalize (job)
   (apply (cdddr job) (car job)))
 
-(defvar bg-job-queue nil)
 (defvar bg-job-timer nil)
 
 (defun bg-job-timer-start ()

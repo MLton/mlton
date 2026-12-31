@@ -4,6 +4,7 @@
 ;; MLton is released under a HPND-style license.
 ;; See the file MLton-LICENSE for details.
 
+(require 'cl-lib)
 (require 'esml-util)
 
 ;; Emacs mode for editing ML Basis files
@@ -684,7 +685,7 @@ perform context sensitive completion. This command is not idempotent."
       (set-process-sentinel
        process
        (function
-        (lambda (process event)
+        (lambda (_process event)
           (if (and (esml-string-matches-p "finished\n" event)
                    (file-readable-p tmp-file))
               (with-current-buffer (find-file-other-window tmp-file)
@@ -724,10 +725,8 @@ indentation, and context sensitive completion.
 
 See the customization group `esml-mlb'."
   :group 'esml-mlb
-  (set (make-local-variable 'font-lock-defaults)
-       '(esml-mlb-font-lock-table))
-  (set (make-local-variable 'indent-line-function)
-       'esml-mlb-indent-line))
+  (setq-local font-lock-defaults '(esml-mlb-font-lock-table))
+  (setq-local indent-line-function #'esml-mlb-indent-line))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Finalization

@@ -37,6 +37,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Def-use sources
 
+(defvar def-use-dus-list nil)
+
 (defun def-use-add-dus (title sym-at-ref sym-to-uses finalize attr &rest args)
   (push `(,args ,sym-at-ref ,sym-to-uses ,attr ,title . ,finalize)
         def-use-dus-list)
@@ -62,8 +64,6 @@
 
 (defun def-use-dus-finalize (dus)
   (apply (cddddr (cdr dus)) (car dus)))
-
-(defvar def-use-dus-list nil)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Def-Use Sources -mode

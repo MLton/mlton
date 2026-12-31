@@ -4,6 +4,7 @@
 ;; MLton is released under a HPND-style license.
 ;; See the file MLton-LICENSE for details.
 
+(require 'cl-lib)
 (require 'esml-util)
 
 ;; Installation
@@ -91,7 +92,7 @@ the format `[{]id[: ty][,] ...[,] id[}]' where `[]' marks optional parts."
         (cl-labels ((format-fields
                      (fmt)
                      (with-temp-buffer
-                       (loop
+                       (cl-loop
                          for f in fields
                          for i from 1 to n
                          do (insert
@@ -114,7 +115,7 @@ the format `[{]id[: ty][,] ...[,] id[}]' where `[]' marks optional parts."
                   (result (replace-regexp-in-string
                            "%4" (format-fields (nth 4 esml-gen-fru-setter-template)) result t t))
                   (result (replace-regexp-in-string
-                           "%n" (int-to-string n) t t)))
+                           "%n" (int-to-string n) result t t)))
              result))
           (indent-region start (point) nil))))))
 
@@ -149,7 +150,7 @@ two characters of a pattern are deleted at the end."
     (cl-labels ((format-fields
                  (fmt n)
                  (with-temp-buffer
-                   (loop for i from 1 to n
+                   (cl-loop for i from 1 to n
                      do (insert
                          (let* ((result fmt)
                                 (result (replace-regexp-in-string
@@ -158,7 +159,7 @@ two characters of a pattern are deleted at the end."
                    (delete-char -2) ;; TBD
                    (buffer-string))))
       (let ((start (point)))
-        (loop for i from 2 to n do
+        (cl-loop for i from 2 to n do
           (unless (= i 2)
             (insert "\n"))
           (insert

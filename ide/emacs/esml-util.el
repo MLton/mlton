@@ -64,7 +64,7 @@ point is moved to the end of the string."
     (insert str)))
 
 (defun esml-split-string (string separator)
-  (cl-remove "" (split-string string separator) :test 'equal))
+  (split-string string separator t))
 
 (defun esml-string-matches-p (regexp str)
   "Non-nil iff the entire string matches the regexp."

@@ -202,7 +202,7 @@ position."
   "Returns a sorted list of all references (including definition) to
 the symbol."
   (sort (cons (def-use-sym-ref sym)
-              (cl-copy-list (def-use-sym-to-uses sym)))
+              (copy-sequence (def-use-sym-to-uses sym)))
         (function def-use-ref<)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -247,14 +247,13 @@ the symbol."
           (def-use-list-mode)
           (add-hook
             'kill-buffer-hook (function def-use-list-view-unmark-all) nil t)
-          (set (make-local-variable 'def-use-list-sym)
-               sym)
+          (setq-local def-use-list-sym sym)
           (insert (def-use-format-sym sym) "\n"
                   "\n")
           (let* ((refs (def-use-all-refs-sorted sym))
                  (refs (if reverse (reverse refs) refs)))
-            (set (make-local-variable 'def-use-list-ref-to-overlay-alist)
-                 (mapcar (function list) refs))
+            (setq-local def-use-list-ref-to-overlay-alist
+                        (mapcar #'list refs))
             (mapc (function
                    (lambda (ref)
                      (insert (def-use-format-ref ref) "\n")))
@@ -435,6 +434,7 @@ argument the message is also inserted to the `kill-ring'."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Highlighting timer
 
+(defvar def-use-mode)
 (defvar def-use-highlight-timer nil)
 
 (defun def-use-delete-highlight-timer ()
@@ -444,20 +444,13 @@ argument the message is also inserted to the `kill-ring'."
 
 (defun def-use-create-highlight-timer ()
   (def-use-delete-highlight-timer)
-  (when (and def-use-delay
-             (def-use-mode-enabled-in-some-buffer))
+  (when (and def-use-delay def-use-mode)
     (setq def-use-highlight-timer
           (run-with-idle-timer
            def-use-delay t (function def-use-highlight-current)))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Mode
-
-(defun def-use-mode-enabled-in-some-buffer ()
-  (cl-loop for buffer in (buffer-list) do
-    (if (with-current-buffer buffer
-          def-use-mode)
-        (cl-return t))))
 
 (defvar def-use-mode-map (make-sparse-keymap)
   "Keymap for Def-Use mode.  This variable is updated by

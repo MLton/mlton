@@ -35,8 +35,6 @@ live build of the same project is interrupted first.
 build a project.
 * Multiple projects can be loaded into bg-build mode and bg-build mode
 can build a given maximum number of projects concurrently.
-* Supports both http://www.gnu.org/software/emacs/[Gnu Emacs] and
-http://www.xemacs.org[XEmacs].
 
 
 == Download
@@ -56,8 +54,8 @@ files.  For example, add
 (add-to-list 'load-path (file-truename "path-to-the-el-files"))
 ----
 
-to your `~/.emacs` or `~/.xemacs/init.el`.  You'll probably also want
-to start the mode automatically by adding
+to your Emacs init file.  You'll probably also want to start the mode
+automatically by adding
 
 [source,cl]
 ----
@@ -65,38 +63,15 @@ to start the mode automatically by adding
 (bg-build-mode)
 ----
 
-to your Emacs init file.  Once the mode is activated, you should see
-the `BGB` indicator on the mode line.
+to the same file.  The mode line shows the build status, for example
+`[M3]` for three messages.
 
 
 === MLton and Compilation-Mode
 
-At the time of writing, neither Gnu Emacs nor XEmacs contain an error
-regexp that would match MLton's messages.
-
-If you use Gnu Emacs, insert the following code into your `.emacs` file:
-
-[source,cl]
-----
-(require 'compile)
-(add-to-list
- 'compilation-error-regexp-alist
- '("^\\(Warning\\|Error\\): \\(.+\\) \\([0-9]+\\)\\.\\([0-9]+\\)\\.$"
-   2 3 4))
-----
-
-If you use XEmacs, insert the following code into your `init.el` file:
-
-[source,cl]
-----
-(require 'compile)
-(add-to-list
- 'compilation-error-regexp-alist-alist
- '(mlton
-   ("^\\(Warning\\|Error\\): \\(.+\\) \\([0-9]+\\)\\.\\([0-9]+\\)\\.$"
-    2 3 4)))
-(compilation-build-compilation-error-regexp-alist)
-----
+Follow the <<Emacs#_error_messages,Emacs setup instructions for error messages>>
+so that `bg-build-mode` and `next-error` recognize both single positions
+and source ranges such as `Error: sample.sml 2.9-2.13.`.
 
 == Usage
 

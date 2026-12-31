@@ -26,7 +26,6 @@ image::EmacsDefUseMode.attachments/def-use-capture.png[align="center"]
 * Can list, visit and mark all references to a definition (within a program).
 * Automatically reloads updated def-use files.
 * Automatically loads previously used def-use files at startup.
-* Supports both http://www.gnu.org/software/emacs/[Gnu Emacs] and http://www.xemacs.org[XEmacs].
 
 
 == Download
@@ -55,8 +54,8 @@ find the files.  For example, add
 (add-to-list 'load-path (file-truename "path-to-the-el-files"))
 ----
 
-to your `~/.emacs` or `~/.xemacs/init.el`.  You'll probably
-also want to start `def-use-mode` automatically by adding
+to your Emacs init file.  You'll probably also want to start
+`def-use-mode` automatically by adding
 
 [source,cl]
 ----
@@ -64,7 +63,7 @@ also want to start `def-use-mode` automatically by adding
 (def-use-mode)
 ----
 
-to your Emacs init file.  Once the def-use mode is activated, you
+to the same file.  Once the def-use mode is activated, you
 should see the `DU` indicator on the mode line.
 
 == Usage

@@ -7,9 +7,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Utilities
 
-;; In Gnu Emacs, `buffer-file-truename' is abbreviated while in XEmacs it
-;; isn't.  This isn't in compat.el, because we want to use our cached
-;; version of `file-truename', namely `def-use-file-truename'.
+(require 'cl-lib)
+
 (defun def-use-buffer-file-truename (&rest buffer)
   "Returns the true filename of the current buffer."
   (let ((name (apply (function buffer-file-name) buffer)))

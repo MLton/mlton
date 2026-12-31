@@ -4,10 +4,10 @@
 ;; MLton is released under a HPND-style license.
 ;; See the file MLton-LICENSE for details.
 
+(require 'cl-lib)
 (require 'compile)
+(require 'subr-x)
 (require 'bg-build-util)
-(if (string-match "XEmacs" emacs-version)
-    (require 'overlay))
 
 ;; This is a minor mode for ``handsfree'' background batch building.  See
 ;; http://mlton.org/EmacsBgBuildMode for further information.
@@ -17,7 +17,6 @@
 ;;      - E.g. grep for saved files from given file
 ;; XXX: Locate project file(s) automatically
 ;; XXX: Context menu to the mode line indicator
-;; XXX: `mode-line-format' (XEmacs 21.4) support
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Prelude
@@ -121,7 +120,7 @@ user."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Project Object
 
-(defun* bg-build-prj (file &key name build? shell)
+(cl-defun bg-build-prj (file &key name build? shell)
   "Creates a project object for bg-build."
   (list
    (cons 'name
@@ -143,7 +142,7 @@ user."
                ((consp shell)
                 (bg-build-const shell))
                ((stringp shell)
-                (bg-build-const (split-string shell "[ \n\t]+")))
+                (bg-build-const (list shell)))
                (t
                 (error "Shell command required!"))))
    (cons 'attr
@@ -225,8 +224,7 @@ The expression should evaluate to a bg-build project object."
   (let* ((file (car project))
          (proc (bg-build-assoc-cdr file bg-build-live-builds)))
     (cond
-     ((and proc (case (process-status proc)
-                      ((run stop) t)))
+     ((and proc (memq (process-status proc) '(run stop)))
       ;; Ok.  We interrupt the build.
       (interrupt-process proc))
      (proc
@@ -242,50 +240,38 @@ The expression should evaluate to a bg-build project object."
 (defvar bg-build-messages nil)
 
 (defun bg-build-parse-messages ()
-  (let ((original-display-message
-         (when (fboundp 'display-message)
-           (symbol-function 'display-message))))
-    (when (fboundp 'display-message)
-      (fset 'display-message
-            (function
-             (lambda (label &rest args)
-               (unless (eq label 'progress)
-                 (apply original-display-message label args))))))
-    (unwind-protect
-        (compilation-parse-errors (point-max))
-      (when (fboundp 'display-message)
-        (fset 'display-message original-display-message)))))
+  "Return the start of each diagnostic as (FILE LINE . COLUMN), in output order."
+  ;; Let Compilation mode track make's directories and how far it has parsed.
+  (compilation--ensure-parse (point-max))
+  ;; `compilation-locs' merges messages at the same position and also
+  ;; contains range ends.  Read the messages themselves instead.
+  (let ((pos (point-min)) entries)
+    (while (< pos (point-max))
+      (when-let* ((msg (get-text-property pos 'compilation-message))
+                  (loc (compilation--message->loc msg))
+                  (spec (compilation--file-struct->file-spec
+                         (compilation--loc->file-struct loc)))
+                  (name (car spec))
+                  (file (if (bufferp name)
+                            (buffer-file-name name)
+                          (file-truename (expand-file-name name (cadr spec))))))
+        (let ((line (or (compilation--loc->line loc) 1))
+              (col (or (compilation--loc->col loc) 0)))
+          (push (cons file (cons line (max 0 (- col compilation-first-column))))
+                entries)))
+      (setq pos (next-single-property-change
+                 pos 'compilation-message nil (point-max))))
+    (nreverse entries)))
 
-;; XXX: The following advice depends on the internals of the compilation mode.
-(defadvice next-error (after bg-build-next-error activate)
-  (with-current-buffer compilation-last-buffer
-    (bg-build-highlight-messages)))
+(defun bg-build-highlight-after-error (&rest _args)
+  (when (buffer-live-p next-error-last-buffer)
+    (with-current-buffer next-error-last-buffer
+      (bg-build-highlight-messages))))
 
-(defadvice compile-goto-error (after bg-build-compile-goto-error activate)
-  (with-current-buffer compilation-last-buffer
-    (bg-build-highlight-messages)))
+(advice-add 'next-error :after #'bg-build-highlight-after-error)
+(advice-add 'compile-goto-error :after #'bg-build-highlight-after-error)
 
 (defvar bg-build-highlighting-overlays nil)
-
-(defun bg-build-parse-message (message)
-  (cond
-   ((consp message)
-    (let ((message (cdr message)))
-      (cond
-       ((markerp message)
-        (let* ((buffer (marker-buffer message))
-               (file (buffer-file-name buffer))
-               (point (marker-position message))
-               (pos (bg-build-point-to-pos point)))
-          (list (cons file pos))))
-       ((consp message)
-        (list
-         (cons (caar message)
-               (cons (cadr message)
-                     (1- (or (caddr message) 1)))))))))
-   ((vectorp message)
-    (list (cons (aref message 0)
-                (cons (aref message 1) (aref message 2)))))))
 
 (defun bg-build-delete-highlighting-overlays ()
   (mapc (function
@@ -322,16 +308,9 @@ The expression should evaluate to a bg-build project object."
                                       (beyond
                                        (save-excursion
                                          (goto-char begin)
-                                         (condition-case ()
-                                             (sml-user-forward-sexp) ;; XXX
-                                           (error
-                                            (condition-case ()
-                                                (forward-sexp)
-                                              (error
-                                               (condition-case ()
-                                                   (forward-word 1)
-                                                 (error
-                                                  ))))))
+                                         (condition-case nil
+                                             (forward-sexp)
+                                           (error (ignore-errors (forward-word 1))))
                                          (point)))
                                       (overlay
                                        (make-overlay begin beyond)))
@@ -368,39 +347,8 @@ The expression should evaluate to a bg-build project object."
                 (kill-buffer (cdr previous))))
             (push (cons file buffer)
                   bg-build-finished-builds)
-            (bg-build-parse-messages)
-            (set (make-local-variable 'bg-build-messages)
-                 (or (and (boundp 'compilation-locs)
-                          (hash-table-p compilation-locs)
-                          (let ((entries nil))
-                            (maphash
-                             (function
-                              (lambda (key value)
-                                (let* ((file (file-truename (caar value)))
-                                       (lines (cddr value)))
-                                  (mapc
-                                   (function
-                                    (lambda (line)
-                                      (let ((locs (cdr line)))
-                                        (mapc
-                                         (function
-                                          (lambda (loc)
-                                            (push (vector
-                                                   file
-                                                   (or (cadr loc) 0)
-                                                   (or (car loc) 0))
-                                                  entries)))
-                                         locs))))
-                                   lines))))
-                             compilation-locs)
-                            entries))
-                     (and (consp compilation-error-list)
-                          compilation-error-list)))
-            (set (make-local-variable 'bg-build-highlighting-overlays)
-                 (apply
-                  (function append)
-                  (mapcar (function bg-build-parse-message)
-                          bg-build-messages)))))
+            (setq-local bg-build-messages (bg-build-parse-messages))
+            (setq-local bg-build-highlighting-overlays bg-build-messages)))
         (setq bg-build-live-builds
               (bg-build-remove-from-assoc bg-build-live-builds file))
         (bg-build-check-build-queue)
@@ -464,11 +412,8 @@ The expression should evaluate to a bg-build project object."
                         (insert "Compiling \"" file "\":\n\n")
                         (setq buffer-read-only t)
                         (setq default-directory directory)
-                        (apply
-                         (function start-process-shell-command)
-                         name
-                         buffer
-                         shell))))
+                        (start-process-shell-command
+                         name buffer (mapconcat #'identity shell " ")))))
         (set-process-sentinel process (bg-build-process-sentinel project))
         (push (cons file process)
               bg-build-live-builds)))))
@@ -659,13 +604,9 @@ The expression should evaluate to a bg-build project object."
           (let* ((queued (fmt "Q" (length bg-build-build-queue)))
                  (live (fmt "L" (length bg-build-live-builds)))
                  (messages
-                  (let ((n (reduce
-                            (function
-                             (lambda (n build)
-                               (with-current-buffer (cdr build)
-                                 (+ n (length bg-build-messages)))))
-                            bg-build-finished-builds
-                            :initial-value 0)))
+                  (let ((n (cl-loop for (_ . buffer) in bg-build-finished-builds
+                                    sum (length (buffer-local-value
+                                                 'bg-build-messages buffer)))))
                     (if (and (= 0 n) bg-build-finished-builds)
                         "F"
                       (fmt "M" n))))
@@ -726,12 +667,6 @@ The expression should evaluate to a bg-build project object."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Mode
 
-(defun bg-build-mode-enabled-in-some-buffer ()
-  (loop for buffer in (buffer-list) do
-    (if (with-current-buffer buffer
-          bg-build-mode)
-        (return t))))
-
 (defvar bg-build-mode-map (make-sparse-keymap)
   "Keymap for Background-Build mode.  This variable is updated by
 `bg-build-build-mode-map'.")
@@ -759,7 +694,7 @@ The expression should evaluate to a bg-build project object."
   (when (boundp 'mode-line-modes)
     (setq mode-line-modes
           (remove '(t bg-build-status) mode-line-modes)))
-  (when (bg-build-mode-enabled-in-some-buffer)
+  (when bg-build-mode
     (add-hook
      'after-save-hook
      (function bg-build-after-save-hook))
