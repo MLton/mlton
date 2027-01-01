@@ -40,7 +40,14 @@ runs:
         # brew update
         brew install -q gmp
         echo "WITH_GMP_DIR=$(brew --prefix)" >> $GITHUB_ENV
-        if [[ "${{ inputs.install-llvm }}" == "true" ]]; then brew install llvm; echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH; fi
+        if [[ "${{ inputs.install-llvm }}" == "true" ]]; then
+          # Homebrew no longer builds Intel macOS bottles. Use the newest installed LLVM.
+          llvm_keg=$(brew list --formula --versions |
+            awk '$1 ~ /^llvm(@[0-9]+)?$/ { for (i = 2; i <= NF; i++) print $1 "/" $i }' |
+            sort -t/ -k2,2V | tail -n 1)
+          test -n "$llvm_keg"
+          echo "$(brew --cellar)/$llvm_keg/bin" >> "$GITHUB_PATH"
+        fi
         mkdir boot && cd boot
         curl -sOL https://github.com/MLton/mlton/releases/download/on-20241230-release/mlton-20241230-1.amd64-darwin.macos-13_gmp-homebrew.tgz
         tar xzf mlton-20241230-1.amd64-darwin.macos-13_gmp-homebrew.tgz --exclude='*/share' --strip-components=1
