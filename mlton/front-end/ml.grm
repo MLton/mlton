@@ -8,7 +8,7 @@
  * See the file NJ-LICENSE for details.
  *)
 
-(* Copyright (C) 2008,2009,2014-2017,2019,2022,2024 Matthew Fluet.
+(* Copyright (C) 2008,2009,2014-2017,2019,2022,2024,2027 Matthew Fluet.
  * Copyright (C) 1999-2006 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -30,7 +30,6 @@ end
 
 open Ast
 structure Field = Record.Field
-structure Srecord = SortedRecord
 
 structure Type =
    struct
