@@ -1,4 +1,4 @@
-(* Copyright (C) 2017 Matthew Fluet.
+(* Copyright (C) 2017,2027 Matthew Fluet.
  * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -236,7 +236,6 @@ structure Type =
       type obj = t
 
       fun make n = makeRegion (n, Region.bogus)
-      val var = make o Var
       val record = make o Record
       val tuple = record o Record.tuple o (fn tys => Vector.map (tys, fn ty => (Region.bogus, ty)))
       val unit = tuple (Vector.new0 ())
@@ -245,8 +244,6 @@ structure Type =
          if Tycon.equals (c, Tycon.tuple)
             then tuple ts
          else make (Con (Longtycon.short c, ts))
-
-      fun arrow (t1, t2) = con (Tycon.arrow, Vector.new2 (t1, t2))
 
       fun layoutApp (tycon, args: 'a vector, layoutArg) =
          case Vector.length args of

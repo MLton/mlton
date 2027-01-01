@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2012,2015,2017,2019,2024 Matthew Fluet.
+(* Copyright (C) 2009,2012,2015,2017,2019,2024,2027 Matthew Fluet.
  * Copyright (C) 1999-2008 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -172,7 +172,6 @@ signature AST_CORE =
             val lett: dec vector * t * Region.t -> t
             val longvid: Longvid.t -> t
             val tuple: t vector -> t
-            val unit: t
             val var: Var.t -> t
          end
 

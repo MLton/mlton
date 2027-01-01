@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2014,2016-2017,2019-2023 Matthew Fluet.
+(* Copyright (C) 2009,2014,2016-2017,2019-2023,2027 Matthew Fluet.
  * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -900,12 +900,6 @@ structure Chunk =
       datatype t = T of {blocks: Block.t vector,
                          chunkLabel: ChunkLabel.t,
                          tempsMax: CType.t -> int}
-
-      local
-         fun make sel (T r) = sel r
-      in
-         val chunkLabel = make #chunkLabel
-      end
 
       fun layouts (T {blocks, chunkLabel, ...}, output' : Layout.t -> unit) =
          let

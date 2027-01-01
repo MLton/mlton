@@ -208,8 +208,6 @@ fun longIdFromTok (s, left, right) =
 fun shortIdFromTok (s, left, right) =
    (Symbol.fromString s, reg (left, right))
 
-fun longIdFromShortId (sym, reg) = ([sym], reg)
-
 fun cons1 (x, (l, y)) = (x :: l, y)
 
 fun augment (id, sigexp, (whereeqns, binds)) =
@@ -1157,7 +1155,7 @@ apatnode
       (let
           val _ =
              case Const.value const of
-                Const.Real r =>
+                Const.Real _ =>
                    let
                       open Layout
                    in

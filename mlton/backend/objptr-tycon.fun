@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2019-2020 Matthew Fluet.
+(* Copyright (C) 2009,2019-2020,2027 Matthew Fluet.
  * Copyright (C) 2004-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  *
@@ -26,8 +26,6 @@ in
 end
 
 fun setIndex (T {index = r}, i) = r := i
-
-fun fromIndex i = T {index = ref i}
 
 fun compare (opt, opt') = Int.compare (index opt, index opt')
 

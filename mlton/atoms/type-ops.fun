@@ -1,4 +1,5 @@
-(* Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
+(* Copyright (C) 2027 Matthew Fluet.
+ * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
  *
@@ -45,7 +46,6 @@ end
 
 val word8 = word WordSize.word8
 val word8Vector = vector word8
-val word32 = word WordSize.word32
 
 local
    fun binary tycon (t1, t2) = con (tycon, Vector.new2 (t1, t2))
@@ -84,8 +84,6 @@ fun deTupleOpt t =
    case deConOpt t of
       SOME (c, ts) => if Tycon.equals (c, Tycon.tuple) then SOME ts else NONE
     | NONE => NONE
-
-val isTuple = Option.isSome o deTupleOpt
 
 fun deTuple t =
    case deTupleOpt t of

@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2019 Matthew Fluet.
+(* Copyright (C) 2009,2019,2027 Matthew Fluet.
  * Copyright (C) 2004-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  *
@@ -32,7 +32,6 @@ signature WORD_SIZE =
       val csize: unit -> t
       val equals: t * t -> bool
       val fromBits: Bits.t -> t
-      val fromPrim: prim -> t
       val hash: t -> word
       val isInRange: t * IntInf.t * {signed: bool} -> bool
       val max: t * {signed: bool} -> IntInf.t
