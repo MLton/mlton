@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2015,2017 Matthew Fluet.
+(* Copyright (C) 2009,2015,2017,2027 Matthew Fluet.
  * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -240,19 +240,6 @@ structure Type =
       fun arrow (t1, t2) = Con (Tycon.arrow, Vector.new2 (t1, t2))
 
       val con = Con
-
-      fun deArrowOpt (t: t): (t * t) option =
-         case t of
-            Con (c, ts) =>
-               if Tycon.equals (c, Tycon.arrow)
-                  then SOME (Vector.sub (ts, 0), Vector.sub (ts, 1))
-               else NONE
-          | _ => NONE
-
-      fun deArrow t =
-         case deArrowOpt t of
-            NONE => Error.bug "Interface.Type.deArrow"
-          | SOME z => z
 
       fun deEta (t: t, tyvars: Tyvar.t vector): Tycon.t option =
          case t of

@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2012,2015,2017,2019,2024 Matthew Fluet.
+(* Copyright (C) 2009,2012,2015,2017,2019,2024,2027 Matthew Fluet.
  * Copyright (C) 1999-2008 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -740,8 +740,6 @@ structure Exp =
             in
                makeRegion (Record (Record.tuple res), r)
             end
-
-      val unit: t = tuple (Vector.new0 ())
 
       val layout = layoutExpT
    end

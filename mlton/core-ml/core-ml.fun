@@ -1,4 +1,4 @@
-(* Copyright (C) 2015,2017,2019 Matthew Fluet
+(* Copyright (C) 2015,2017,2019,2027 Matthew Fluet
  * Copyright (C) 1999-2008 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -11,8 +11,6 @@ functor CoreML (S: CORE_ML_STRUCTS): CORE_ML =
 struct
 
 open S
-
-structure Field = Record.Field
 
 fun maybeConstrain (x, t) =
    let

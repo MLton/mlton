@@ -1,4 +1,4 @@
-(* Copyright (C) 2012,2017,2019 Matthew Fluet.
+(* Copyright (C) 2012,2017,2019,2027 Matthew Fluet.
  * Copyright (C) 1999-2005 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -309,8 +309,6 @@ fun elaborateTopdec (topdec, {env = E: Env.t}) =
       elabTopdec topdec
    end
 
-val reportSequenceNonUnit = ElaborateCore.reportSequenceNonUnit
-val reportUndeterminedTypes = ElaborateCore.reportUndeterminedTypes
 val reportUnresolvedFlexRecords = ElaborateCore.reportUnresolvedFlexRecords
 val resolveOverloads = ElaborateCore.resolveOverloads
 

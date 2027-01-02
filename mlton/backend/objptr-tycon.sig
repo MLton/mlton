@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2019-2020 Matthew Fluet.
+(* Copyright (C) 2009,2019-2020,2027 Matthew Fluet.
  * Copyright (C) 2004-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  *
@@ -27,7 +27,6 @@ signature OBJPTR_TYCON =
       val equals: t * t -> bool
       (* This hash may change if setIndex is called *)
       val hash: t -> word
-      val fromIndex: int -> t
       val index: t -> int (* index into objectTypes array *)
       val layout: t -> Layout.t
       val new: unit -> t

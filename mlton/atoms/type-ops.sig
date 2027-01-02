@@ -1,4 +1,5 @@
-(* Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
+(* Copyright (C) 2027 Matthew Fluet.
+ * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
  *
@@ -44,7 +45,6 @@ signature TYPE_OPS =
       val deWeak: t -> t
       val exn: t
       val intInf: t
-      val isTuple: t -> bool
       val list: t -> t
       val real: realSize -> t
       val reff: t -> t
@@ -57,5 +57,4 @@ signature TYPE_OPS =
       val word: wordSize -> t
       val word8: t
       val word8Vector: t
-      val word32: t
    end

@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2017 Matthew Fluet.
+(* Copyright (C) 2009,2017,2027 Matthew Fluet.
  * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -119,7 +119,6 @@ signature AST_ATOMS =
             include WRAPPED sharing type node' = node
                             sharing type obj = t
 
-            val arrow: t * t -> t
             val checkSyntax: t -> unit
             val con: Tycon.t * t vector -> t
             val layout: t -> Layout.t
@@ -128,7 +127,6 @@ signature AST_ATOMS =
             val record: (Region.t * t) Record.t -> t
             val tuple: t vector -> t
             val unit: t
-            val var: Tyvar.t -> t
          end
       structure TypBind:
          sig

@@ -1,4 +1,4 @@
-(* Copyright (C) 2009-2010,2014,2016-2017,2019-2020,2023 Matthew Fluet.
+(* Copyright (C) 2009-2010,2014,2016-2017,2019-2020,2023,2027 Matthew Fluet.
  * Copyright (C) 2004-2008 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  *
@@ -249,20 +249,20 @@ structure Type =
             Label l => SOME l
           | _ => NONE
 
-      val deObjptr: t -> ObjptrTycon.t option =
-         fn t => 
-         case node t of
-            Objptr opts =>
-               if 1 = Vector.length opts
-                  then SOME (Vector.first opts)
-               else NONE
-          | _ => NONE
-
       val deObjptrs: t -> ObjptrTycon.t vector option =
          fn t =>
          case node t of
             Objptr opts => SOME opts
           | _ => NONE
+
+      val deObjptr: t -> ObjptrTycon.t option =
+         fn t =>
+         case deObjptrs t of
+            SOME opts =>
+               if 1 = Vector.length opts
+                  then SOME (Vector.first opts)
+               else NONE
+          | NONE => NONE
 
       val deReal: t -> RealSize.t option =
          fn t =>
@@ -270,23 +270,11 @@ structure Type =
             Real s => SOME s
           | _ => NONE
       
-      val deSeq: t -> t vector option =
-         fn t =>
-         case node t of
-            Seq v => SOME v
-          | _ => NONE
-
       val deWord: t -> WordSize.t option =
          fn t =>
          case node t of
             Word s => SOME s
           | _ => NONE
-
-      val isCPointer: t -> bool =
-         fn t =>
-         case node t of
-            CPointer => true
-          | _ => false
 
       val isObjptr: t -> bool =
          fn t =>

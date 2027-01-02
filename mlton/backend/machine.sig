@@ -1,4 +1,4 @@
-(* Copyright (C) 2009,2014,2019-2023 Matthew Fluet.
+(* Copyright (C) 2009,2014,2019-2023,2027 Matthew Fluet.
  * Copyright (C) 1999-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  * Copyright (C) 1997-2000 NEC Research Institute.
@@ -280,7 +280,6 @@ signature MACHINE =
                       * for all temporaries in the chunk.
                       *)
                      tempsMax: CType.t -> int}
-            val chunkLabel: t -> ChunkLabel.t
          end
 
 

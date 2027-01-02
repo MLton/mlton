@@ -1,4 +1,4 @@
-(* Copyright (C) 2019 Matthew Fluet.
+(* Copyright (C) 2019,2027 Matthew Fluet.
  * Copyright (C) 2004-2007 Henry Cejtin, Matthew Fluet, Suresh
  *    Jagannathan, and Stephen Weeks.
  *
@@ -120,13 +120,6 @@ fun isInRange (s, i, sg) =
    end
 
 datatype prim = W8 | W16 | W32 | W64
-
-fun fromPrim p =
-   case p of
-      W8 => word8
-    | W16 => word16
-    | W32 => word32
-    | W64 => word64
 
 fun primOpt (s: t): prim option =
    case Bits.toInt (bits s) of
